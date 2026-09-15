@@ -1,0 +1,161 @@
+/* Luis Rodríguez · Sistemas de IA para empresas — web personal
+   Hero oscuro con película que avanza con el scroll; el resto de la página en claro (papel) con un solo acento cobalto.
+   Tipografía: Geist (todo) + Geist Mono (datos). Sin logo de LuHome: esa es la tienda de streaming, otro proyecto. */
+:root {
+  --bg: #F6F5F1; --bg-2: #EFEDE7; --line: rgba(18, 21, 27, .12);
+  --ink: #12151B; --ink-2: #4B5261; --ink-3: #7A8190;
+  --accent: #1F4FE0; --accent-ink: #FFFFFF;
+  --film-bg: #0A0D14; --film-ink: #F4F5F7; --film-ink-2: #B6BCC8;
+  --wa: #25D366; --wa-ink: #06331A;
+  --display: 'Geist', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Geist', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --mono: 'Geist Mono', Consolas, monospace;
+  --r: 12px;
+  --max: 1180px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.035em; line-height: 1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 84px); }
+h2 { font-size: clamp(32px, 4.6vw, 64px); }
+.h-section { font-size: clamp(30px, 3.8vw, 52px); max-width: 16ch; }
+p { margin: 0; text-wrap: pretty; }
+.lead { color: var(--ink-2); font-size: clamp(16px, 1.3vw, 19px); max-width: 58ch; margin-top: 16px; }
+.lead a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.section { padding-block: clamp(72px, 10vw, 128px); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.mono { font-family: var(--mono); }
+
+/* ---- botones ---- */
+.btn { appearance: none; border: 0; cursor: pointer; font: 600 15px/1 var(--body); padding: 16px 22px; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; transition: transform .15s, background .2s, border-color .2s, color .2s; white-space: nowrap; }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn-main { background: var(--accent); color: var(--accent-ink); }
+.btn-main:hover { background: #1740BE; }
+.btn-wa { background: var(--wa); color: var(--wa-ink); }
+.btn-wa:hover { background: #3AE07A; }
+.btn-line { background: transparent; color: var(--ink); border: 1px solid rgba(18, 21, 27, .3); }
+.btn-line:hover { border-color: var(--ink); }
+.film .btn-line, .band .btn-line { color: var(--film-ink); border-color: rgba(255, 255, 255, .32); }
+.film .btn-line:hover, .band .btn-line:hover { border-color: var(--film-ink); }
+:where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---- navegación: transparente sobre la película, clara sobre el papel ---- */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding: 16px 0; color: var(--film-ink); transition: background .3s, padding .3s, border-color .3s, color .3s; border-bottom: 1px solid transparent; }
+.nav.solid { background: rgba(10, 13, 20, .78); backdrop-filter: blur(14px); border-color: rgba(255, 255, 255, .1); padding: 10px 0; }
+.nav.light { background: rgba(246, 245, 241, .86); color: var(--ink); border-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 22px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -.02em; }
+.logo .mono { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font: 600 13px/1 var(--mono); letter-spacing: .02em; }
+.nav-links { margin-left: auto; display: flex; gap: 26px; font-size: 14px; font-weight: 500; opacity: .85; }
+.nav-links a { text-decoration: none; transition: opacity .2s; }
+.nav-links a:hover { opacity: 1; }
+.nav .btn-nav { padding: 11px 16px; font-size: 14px; }
+.burger { display: none; margin-left: auto; background: transparent; border: 1px solid currentColor; color: inherit; width: 42px; height: 42px; border-radius: 10px; cursor: pointer; opacity: .8; }
+.burger svg { width: 20px; height: 20px; }
+.menu { display: none; position: fixed; inset: 0; background: rgba(10, 13, 20, .97); color: var(--film-ink); z-index: 39; padding: 96px 24px 24px; flex-direction: column; gap: 6px; }
+.menu.open { display: flex; }
+.menu a { font-family: var(--display); font-weight: 700; font-size: 34px; letter-spacing: -.02em; text-decoration: none; color: inherit; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.menu .btn { margin-top: 18px; align-self: flex-start; font: 600 15px/1 var(--body); }
+
+/* ---- película con scroll (oscura) ---- */
+.film { height: 460vh; position: relative; background: var(--film-bg); color: var(--film-ink); }
+.film-stage { position: sticky; top: 0; height: 100dvh; overflow: hidden; isolation: isolate; background: var(--film-bg); }
+.film-stage video, .film-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.film-poster { z-index: -1; }
+.film-stage video { z-index: 0; }
+.film-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(10, 13, 20, .86) 0%, rgba(10, 13, 20, .55) 40%, rgba(10, 13, 20, .1) 72%), linear-gradient(180deg, rgba(10, 13, 20, .5) 0%, transparent 28%, transparent 72%, rgba(10, 13, 20, .7) 100%); }
+.chapters { position: absolute; inset: 0; z-index: 2; }
+.chapter { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(calc(-50% + 28px)); opacity: 0; visibility: hidden; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .5s; }
+.chapter.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s, 0s, 0s; }
+.chapter .wrap { display: grid; gap: 18px; }
+.chapter h1, .chapter h2 { max-width: 14ch; }
+.chapter p { color: var(--film-ink-2); font-size: clamp(16px, 1.35vw, 20px); max-width: 46ch; }
+.film-index { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); z-index: 3; display: grid; gap: 12px; }
+.film-index button { width: 3px; height: 30px; border: 0; padding: 0; border-radius: 2px; background: rgba(255, 255, 255, .28); cursor: pointer; transition: background .3s, height .3s; }
+.film-index button.on { background: #fff; height: 44px; }
+.film-index button:hover { background: #fff; }
+
+/* ---- casos: tira horizontal con video o imagen ---- */
+.strip { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 40px max(20px, calc((100% - var(--max)) / 2 + 20px)) 12px; scrollbar-width: thin; scrollbar-color: rgba(18, 21, 27, .25) transparent; }
+.caso { flex: 0 0 min(82vw, 470px); scroll-snap-align: start; display: grid; gap: 10px; text-decoration: none; color: inherit; align-content: start; }
+.caso .frame { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r); border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 40px rgba(18, 21, 27, .08); }
+.caso .frame img, .caso .frame video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+a.caso:hover .frame img, a.caso:hover .frame video { transform: scale(1.03); }
+.caso b { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -.02em; line-height: 1.15; margin-top: 8px; }
+.caso > span:not(.frame) { color: var(--ink-2); font-size: 15px; }
+.caso em { font: 500 13px/1 var(--mono); font-style: normal; color: var(--accent); margin-top: 4px; }
+div.caso em { color: var(--ink-3); }
+
+/* ---- método: banda oscura con imagen ---- */
+.band { position: relative; isolation: isolate; overflow: hidden; min-height: 82vh; display: grid; align-items: center; padding-block: clamp(72px, 10vw, 120px); background: var(--film-bg); color: var(--film-ink); }
+.band-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 65% 50%; }
+.band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 13, 20, .94) 0%, rgba(10, 13, 20, .8) 50%, rgba(10, 13, 20, .35) 100%), linear-gradient(180deg, rgba(10, 13, 20, .7) 0%, transparent 30%, transparent 75%, rgba(10, 13, 20, .7) 100%); }
+.band-in { max-width: 720px; margin-left: max(20px, calc((100% - var(--max)) / 2 + 20px)); }
+.band .lead { color: var(--film-ink-2); margin-top: 18px; }
+.lines { list-style: none; padding: 0; margin: 30px 0 6px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.lines li { padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .16); color: var(--film-ink-2); font-size: 16px; }
+.lines b { color: var(--film-ink); font-weight: 600; }
+
+/* ---- contenido: tres videos verticales ---- */
+.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+.reel { display: grid; gap: 12px; text-decoration: none; color: inherit; }
+.reel img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line); background: var(--bg-2); }
+.reel span { font-weight: 600; font-size: 16px; line-height: 1.3; letter-spacing: -.01em; }
+.reel:hover span { color: var(--accent); }
+
+/* ---- contacto: texto + retrato ---- */
+.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.datos { margin: 30px 0 0; display: grid; gap: 4px; }
+.datos dt { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-top: 16px; }
+.datos dd { margin: 6px 0 0; font-size: 17px; }
+.datos a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+.retrato { margin: 0; }
+.retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: var(--r); border: 1px solid var(--line); }
+.retrato figcaption { margin-top: 12px; font: 500 13px/1.5 var(--mono); color: var(--ink-3); }
+
+.footer { padding: 30px 0 36px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
+.footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 45; width: 56px; height: 56px; border-radius: 50%; background: var(--wa); color: var(--wa-ink); display: grid; place-items: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .25); text-decoration: none; transition: transform .2s; }
+.wa-float:hover { transform: scale(1.06); }
+.wa-float svg { width: 28px; height: 28px; }
+
+/* ---- entradas (solo transform) ---- */
+.reveal { transform: translateY(22px); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.reveal.in, .no-js .reveal, .motion-off .reveal { transform: none; }
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+  .retrato { max-width: 420px; }
+  .band { min-height: 0; }
+  .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .reel span { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .nav-links, .nav .btn-nav { display: none; }
+  .burger { display: grid; place-items: center; }
+  .film { height: 400vh; }
+  .film-scrim { background: linear-gradient(180deg, rgba(10, 13, 20, .55) 0%, rgba(10, 13, 20, .1) 30%, rgba(10, 13, 20, .55) 60%, rgba(10, 13, 20, .96) 100%); }
+  .chapter { top: auto; bottom: 34px; transform: translateY(22px); }
+  .chapter.on { transform: none; }
+  .chapter h1, .chapter h2 { max-width: none; }
+  .chapter .wrap { padding-right: 84px; }
+  .film-index { display: none; }
+  .caso { flex-basis: 82vw; }
+  .reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .reel { flex: 0 0 62vw; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .film { height: auto; }
+  .film-stage { position: static; height: auto; min-height: 100dvh; padding-top: 90px; }
+  .film-stage video { display: none; }
+  .film-poster { position: absolute; }
+  .chapter { position: static; opacity: 1; visibility: visible; transform: none; padding: 34px 0; }
+  .film-index { display: none; }
+}
