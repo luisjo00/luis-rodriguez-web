@@ -1,7 +1,5 @@
 # luis-rodriguez-web
 
-Luis Rodríguez · Sistemas de IA para empresas
+Web de Luis Rodríguez, consultor de IA para pymes.
 
 Página estática (HTML, CSS y JavaScript sin compilación). Publicada con GitHub Pages.
-
-Hecho por Luis Rodríguez.
