@@ -10,6 +10,10 @@ const YO = {
   },
   instagram: 'https://www.instagram.com/luis.rodriguez.ia/',
   youtube: 'https://www.youtube.com/@LuisRodriguezia',
+  tiktok: 'https://www.tiktok.com/@luis.consultor.ia',
+  /* Medición de visitas (GoatCounter, sin cookies). Vacío = apagada, no carga nada.
+     Para encenderla: el código del sitio, p. ej. 'luisrodriguez' si el panel es luisrodriguez.goatcounter.com */
+  goatcounter: '',
   pelicula: { escritorio: 'img/film/luis-desktop.mp4', movil: 'img/film/luis-mobile.mp4' },
 };
 
@@ -22,13 +26,32 @@ const waUrl = (tipo) => `https://wa.me/${YO.whatsapp}?text=${encodeURIComponent(
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = waUrl(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 document.querySelectorAll('[data-ig]').forEach(a => { a.href = YO.instagram; a.target = '_blank'; a.rel = 'noopener'; });
 document.querySelectorAll('[data-yt]').forEach(a => { a.href = YO.youtube; a.target = '_blank'; a.rel = 'noopener'; });
+document.querySelectorAll('[data-tt]').forEach(a => { a.href = YO.tiktok; a.target = '_blank'; a.rel = 'noopener'; });
+
+/* ---- medición: visitas y clics a WhatsApp, con el lugar de la página donde se hizo clic ---- */
+(function medicion() {
+  if (!YO.goatcounter) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.v5.js';
+  s.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
+  s.crossOrigin = 'anonymous';
+  s.dataset.goatcounter = `https://${YO.goatcounter}.goatcounter.com/count`;
+  document.head.appendChild(s);
+  const lugar = (a) => a.classList.contains('wa-float') ? 'flotante' : a.closest('.nav, .menu') ? 'menu' : (a.closest('section[id]') || { id: 'otro' }).id;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-wa]');
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    window.goatcounter.count({ path: `whatsapp-${lugar(a)}${a.dataset.wa ? '-' + a.dataset.wa : ''}`, title: 'Clic a WhatsApp', event: true });
+  });
+})();
 
 /* ---- navegación: oscura sobre la película, clara sobre el papel ---- */
 const nav = document.getElementById('nav');
 const filmEl = document.querySelector('.film');
 const onScrollNav = () => {
   nav.classList.toggle('solid', window.scrollY > 40);
-  const pastFilm = filmEl ? window.scrollY > filmEl.offsetTop + filmEl.offsetHeight - window.innerHeight - 10 : true;
+  const pastFilm = filmEl ? window.scrollY > filmEl.offsetTop + filmEl.offsetHeight - nav.offsetHeight : true;
   nav.classList.toggle('light', pastFilm);
 };
 onScrollNav(); window.addEventListener('scroll', onScrollNav, { passive: true });
